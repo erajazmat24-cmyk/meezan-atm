@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Meezan Bank ATM</title>
+
+<style>
+  body {
+    background: #f1f5f9;
+    font-family: Arial, sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+  }
+
+  .atm {
+    width: 350px;
+    background: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    padding: 20px;
+  }
+
+  .header {
+    text-align: center;
+    margin-bottom: 20px;
+  }
+
+  .header h2 {
+    color: #15803d;
+  }
+
+  .screen {
+    display: none;
+  }
+
+  .screen.active {
+    display: block;
+  }
+
+  input {
+    width: 100%;
+    padding: 10px;
+    margin: 8px 0;
+    font-size: 16px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+  }
+
+  button {
+    width: 100%;
+    padding: 10px;
+    margin-top: 10px;
+    font-size: 16px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    background: #15803d;
+    color: #fff;
+  }
+
+  button:hover {
+    background: #166534;
+  }
+
+  .menu button {
+    margin-bottom: 10px;
+  }
+
+  .logout {
+    background: #dc2626;
+  }
+
+  .logout:hover {
+    background: #b91c1c;
+  }
+
+  .message {
+    margin-top: 10px;
+    font-weight: bold;
+    color: #0f172a;
+  }
+</style>
+</head>
+
+<body>
+
+<div class="atm">
+
+  <div class="header">
+    <h2>Meezan Bank ATM</h2>
+  </div>
+
+  <!-- LOGIN SCREEN -->
+  <div id="login" class="screen active">
+    <p>Enter your PIN</p>
+    <input type="password" id="pin" placeholder="****">
+    <button onclick="login()">Login</button>
+    <div class="message" id="loginMsg"></div>
+  </div>
+
+  <!-- MENU SCREEN -->
+  <div id="menu" class="screen">
+    <p>Welcome!</p>
+    <div class="menu">
+      <button onclick="showBalance()">Check Balance</button>
+      <button onclick="showWithdraw()">Withdraw Cash</button>
+      <button onclick="showDeposit()">Deposit Cash</button>
+      <button class="logout" onclick="logout()">Logout</button>
+    </div>
+    <div class="message" id="menuMsg"></div>
+  </div>
+
+  <!-- WITHDRAW SCREEN -->
+  <div id="withdraw" class="screen">
+    <p>Enter amount to withdraw</p>
+    <input type="number" id="withdrawAmount">
+    <button onclick="withdraw()">Withdraw</button>
+    <button class="logout" onclick="backToMenu()">Back</button>
+    <div class="message" id="withdrawMsg"></div>
+  </div>
+
+  <!-- DEPOSIT SCREEN -->
+  <div id="deposit" class="screen">
+    <p>Enter amount to deposit</p>
+    <input type="number" id="depositAmount">
+    <button onclick="deposit()">Deposit</button>
+    <button class="logout" onclick="backToMenu()">Back</button>
+    <div class="message" id="depositMsg"></div>
+  </div>
+
+</div>
+
+<script>
+  let correctPin = "1234";
+  let balance = 50000;
+
+  function showScreen(screenId) {
+    document.querySelectorAll(".screen").forEach(screen => {
+      screen.classList.remove("active");
+    });
+    document.getElementById(screenId).classList.add("active");
+  }
+
+  function login() {
+    let pin = document.getElementById("pin").value;
+    if (pin === correctPin) {
+      showScreen("menu");
+      document.getElementById("loginMsg").innerText = "";
+    } else {
+      document.getElementById("loginMsg").innerText = "Invalid PIN!";
+    }
+  }
+
+  function showBalance() {
+    document.getElementById("menuMsg").innerText =
+      "Your Balance is PKR " + balance;
+  }
+
+  function showWithdraw() {
+    showScreen("withdraw");
+    document.getElementById("withdrawMsg").innerText = "";
+  }
+
+  function showDeposit() {
+    showScreen("deposit");
+    document.getElementById("depositMsg").innerText = "";
+  }
+
+  function withdraw() {
+    let amount = Number(document.getElementById("withdrawAmount").value);
+
+    if (amount > 0 && amount <= balance) {
+      balance -= amount;
+      document.getElementById("withdrawMsg").innerText =
+        "Please collect cash. New Balance: PKR " + balance;
+    } else {
+      document.getElementById("withdrawMsg").innerText =
+        "Invalid amount or insufficient balance!";
+    }
+  }
+
+  function deposit() {
+    let amount = Number(document.getElementById("depositAmount").value);
+
+    if (amount > 0) {
+      balance += amount;
+      document.getElementById("depositMsg").innerText =
+        "Deposit successful. New Balance: PKR " + balance;
+    } else {
+      document.getElementById("depositMsg").innerText =
+        "Enter a valid amount!";
+    }
+  }
+
+  function backToMenu() {
+    showScreen("menu");
+  }
+
+  function logout() {
+    showScreen("login");
+    document.getElementById("pin").value = "";
+    document.getElementById("menuMsg").innerText = "";
+  }
+</script>
+
+</body>
+</html>
